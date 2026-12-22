@@ -1,0 +1,83 @@
+/*
+ * PROVISIONAL TOKENS.
+ * design-language.md has not been supplied yet, so these are placeholders limited to what
+ * CLAUDE.md and the prompts state (canvas background, white cards with no border or shadow,
+ * near-black active pill, grey bars with one blue highlight, pastel bars on hatched tracks,
+ * dashed dividers, warning tokens). Replace this file with the tokens from
+ * design-language.md; components only reference these variable names.
+ */
+:root {
+  /* Surfaces */
+  --canvas: #eef0f3;
+  --surface: #ffffff;
+  --surface-muted: #f3f4f6; /* inner wells, table hover */
+
+  /* Text */
+  --text: #16181d;
+  --text-muted: #555b66;
+  --text-on-dark: #ffffff;
+
+  /* Accents */
+  --ink: #16181d; /* near-black: active navigation item */
+  --primary: #1f5eff;
+  --primary-hover: #1749d1;
+  --on-primary: #ffffff;
+
+  /* Status (text colours meet 4.5:1 on their -bg and on white) */
+  --positive: #1b7a3d;
+  --positive-bg: #e7f6ec;
+  --negative: #b42318;
+  --negative-bg: #fdecea;
+  --neutral: #8a8f98;
+  --warning: #8a5a00;
+  --warning-bg: #fff8e1;
+
+  /* Charts */
+  --bar: #d9dce2; /* grey bars */
+  --bar-highlight: var(--primary); /* the one highlighted bar */
+  --track: #f1f2f4; /* hatched track base */
+  --track-hatch: #e2e4e8; /* hatched track stripes */
+  --pastel-low: #bfe5cc;
+  --pastel-medium: #f6dc9a;
+  --pastel-high: #f5bdb6;
+
+  /* Backdrop behind an enlarged diagram */
+  --overlay: rgba(22, 24, 29, 0.6);
+
+  /* Lines */
+  --divider: #d5d8de; /* used dashed */
+
+  /* Focus */
+  --focus-ring: #1f5eff;
+
+  /* Shape */
+  --radius-pill: 999px;
+  --radius-card: 24px;
+  --radius-sm: 12px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Type */
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-strong: 600; /* never above 600 */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --text-xl: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  --text-display: clamp(2.5rem, 1.8rem + 3vw, 4rem);
+
+  /* Layout */
+  --content-max: 1280px;
+}

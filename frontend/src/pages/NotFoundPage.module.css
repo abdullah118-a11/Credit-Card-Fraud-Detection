@@ -1,0 +1,9 @@
+.homeLink {
+  display: inline-block;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}

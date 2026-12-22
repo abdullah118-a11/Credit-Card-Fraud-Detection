@@ -1,0 +1,17 @@
+# Runtime dependencies for the API (pinned; tested on Python 3.13)
+
+# --- Web framework ---
+fastapi==0.168.4
+uvicorn[standard]==0.58.0
+python-multipart==0.0.37
+pydantic==2.14.4
+pydantic-settings==2.16.4
+
+# --- Database (SQLite is built into Python; SQLAlchemy is the ORM) ---
+SQLAlchemy==2.1.10
+
+# --- Model inference ---
+tensorflow==2.22.1        # includes Keras 3 (keras==3.16.0) to load the .keras model
+scikit-learn==1.6.1       # must match the version scaler.joblib was saved with
+joblib==1.6.0
+numpy==2.5.5

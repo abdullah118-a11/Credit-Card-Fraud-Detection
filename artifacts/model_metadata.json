@@ -1,0 +1,31 @@
+{
+  "model_version": "1.0.0",
+  "framework": "TensorFlow / Keras 3 (saved with Keras 3.15.1)",
+  "feature_order": [
+    "Time", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10",
+    "V11", "V12", "V13", "V14", "V15", "V16", "V17", "V18", "V19", "V20",
+    "V21", "V22", "V23", "V24", "V25", "V26", "V27", "V28", "Amount"
+  ],
+  "architecture": [
+    {"layer": "Input", "shape": 30},
+    {"layer": "Dense", "units": 64, "init": "he_normal"},
+    {"layer": "BatchNormalization"},
+    {"layer": "ReLU"},
+    {"layer": "Dropout", "rate": 0.3},
+    {"layer": "Dense", "units": 32, "init": "he_normal"},
+    {"layer": "BatchNormalization"},
+    {"layer": "ReLU"},
+    {"layer": "Dropout", "rate": 0.2},
+    {"layer": "Dense", "units": 1, "activation": "sigmoid"}
+  ],
+  "trained_metrics": {
+    "pr_auc": 0.7431,
+    "roc_auc": 0.9213,
+    "source": "reports/evaluation_curves.png"
+  },
+  "notes": [
+    "Feature order assumed to match the Kaggle/ULB creditcard.csv column order (Time, V1..V28, Amount); the training CSV is not in the repository to confirm it.",
+    "V1-V28 are anonymised PCA components: the model can only score transactions already in this format.",
+    "Reported metrics come from a down-sampled test set (~11% fraud); real-world precision will be lower."
+  ]
+}

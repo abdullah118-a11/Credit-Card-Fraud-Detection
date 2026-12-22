@@ -1,3 +1,26 @@
-creditcard_short.csv
-.ipynb_checkpoints/
+# Data (never commit raw transaction data)
+data/*
+!data/.gitkeep
+creditcard*.csv
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.bak
+
+# Python
+.venv/
 __pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Local databases / logs
+*.db
+*.log
+
+# IDE
+.vscode/
+.idea/

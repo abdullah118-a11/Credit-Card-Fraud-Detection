@@ -1,0 +1,12 @@
+.mark {
+  display: block;
+  flex: none;
+}
+
+.circle {
+  fill: var(--primary);
+}
+
+.shield {
+  fill: var(--on-primary);
+}

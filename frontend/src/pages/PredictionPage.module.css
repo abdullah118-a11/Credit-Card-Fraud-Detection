@@ -1,0 +1,154 @@
+.back {
+  margin-bottom: var(--space-4);
+}
+
+/* Summary on the left; feedback and inputs on the right. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas:
+    'summary feedback'
+    'summary inputs';
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.summary {
+  grid-area: summary;
+}
+
+.feedback {
+  grid-area: feedback;
+}
+
+.inputs {
+  grid-area: inputs;
+}
+
+@media (max-width: 959px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'summary'
+      'feedback'
+      'inputs';
+    grid-template-rows: auto;
+  }
+}
+
+/* ----- summary ----- */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-5);
+}
+
+.badgeItem {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+}
+
+.label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-3);
+  margin: 0;
+  padding-top: var(--space-4);
+  border-top: 1.5px dashed var(--divider);
+}
+
+.facts div {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  text-align: center;
+}
+
+.facts dt,
+.main dt,
+.grid dt {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.facts dd,
+.main dd,
+.grid dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.facts dd {
+  font-weight: var(--weight-strong);
+}
+
+/* ----- feedback ----- */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.feedbackStatus {
+  padding-top: var(--space-4);
+  border-top: 1.5px dashed var(--divider);
+  font-size: var(--text-sm);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.error {
+  color: var(--negative);
+}
+
+/* ----- inputs ----- */
+.main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.main div {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-muted);
+  border-radius: var(--radius-sm);
+}
+
+.main dd {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-strong);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 0 var(--space-4);
+  margin: 0;
+}
+
+.grid div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1.5px dashed var(--divider);
+  font-size: var(--text-sm);
+}
+
+.grid dd {
+  text-align: right;
+}

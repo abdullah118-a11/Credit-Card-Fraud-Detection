@@ -1,0 +1,209 @@
+/* Text sits on the canvas; tables, figures and code sit in white cards. */
+.section {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 78ch;
+  /* Leave room for the sticky top bar when jumping to a section. */
+  scroll-margin-top: calc(var(--space-7) * 2);
+}
+
+.section + .section {
+  margin-top: var(--space-6);
+}
+
+.h2 {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-strong);
+  line-height: 1.2;
+}
+
+.h3 {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-strong);
+  line-height: 1.3;
+}
+
+.h {
+  margin-top: var(--space-2);
+  font-size: var(--text-md);
+  font-weight: var(--weight-strong);
+}
+
+.p {
+  line-height: 1.65;
+}
+
+.p strong,
+.list strong,
+.table strong {
+  font-weight: var(--weight-strong);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-5);
+  line-height: 1.6;
+}
+
+.list ul {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-1) 0 0;
+  padding-left: var(--space-5);
+}
+
+/* ----- tables ----- */
+.tableCard {
+  overflow-x: auto;
+  padding: var(--space-2) var(--space-4);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.tableCaption {
+  padding: var(--space-2) 0;
+  text-align: left;
+  font-weight: var(--weight-strong);
+}
+
+.table th {
+  padding: var(--space-2);
+  text-align: left;
+  font-weight: var(--weight-medium);
+  color: var(--text-muted);
+  border-bottom: 1.5px dashed var(--divider);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--space-2);
+  border-bottom: 1.5px dashed var(--divider);
+  vertical-align: top;
+  /* Cells may contain line breaks (numbered pre- and post-conditions). */
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  min-width: 8ch;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ----- code ----- */
+.code {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  overflow-x: auto;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  white-space: pre;
+}
+
+/* ----- figures ----- */
+.figure {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+}
+
+.figureButton {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--radius-card);
+  cursor: zoom-in;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+}
+
+.enlarge {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface-muted);
+  color: var(--text);
+}
+
+.caption {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ----- enlarged view ----- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: var(--overlay);
+}
+
+.dialog {
+  display: grid;
+  gap: var(--space-3);
+  width: min(1200px, 100%);
+  max-height: 100%;
+  padding: var(--space-4);
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  overflow: auto;
+}
+
+.dialogHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.dialogTitle {
+  font-weight: var(--weight-strong);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-muted);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.large {
+  display: block;
+  width: 100%;
+  height: auto;
+}
