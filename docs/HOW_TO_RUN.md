@@ -1,338 +1,128 @@
-# How to run the project
+# How to run the project (Windows)
 
-This guide takes you from an empty computer to the running website, one command at a time.
-Run the commands in the order shown. Windows commands are given first. Where macOS or Linux is
-different, the command is shown underneath.
+Follow the parts in order. Type or paste each command into **PowerShell**, one line at a time,
+and press **Enter** after each line. Wait for a command to finish before typing the next one.
 
-The project has two parts, and both must be running at the same time:
-
-| Part | Folder | What it is | Address |
-| --- | --- | --- | --- |
-| Backend | repository root | FastAPI server with the neural network and a SQLite database | http://localhost:8000 |
-| Frontend | `frontend/` | React website | http://localhost:5173 |
-
-You open only the website. It sends its requests to the backend for you.
+**How to open PowerShell:** click **Start**, type `PowerShell`, and click **Windows PowerShell**.
 
 ---
 
-## Step 1: Install the tools (once per computer)
+## Part 1: Install three programs (first time only)
 
-Install these three programs. If you already have them, check the versions in step 2.
+Download and install each one. Keep the default options unless written below.
 
-| Tool | Version | Download |
-| --- | --- | --- |
-| Git | any recent version | https://git-scm.com/downloads |
-| Python | **3.11, 3.12 or 3.13** (tested with 3.13) | https://www.python.org/downloads/ |
-| Node.js | **22 LTS** (or 20.19 or newer) | https://nodejs.org/ |
+1. **Git:** https://git-scm.com/download/win
+2. **Python 3.13:** https://www.python.org/downloads/
+   On the first screen of the installer, **tick "Add python.exe to PATH"**, then click **Install Now**.
+3. **Node.js (LTS version):** https://nodejs.org/
 
-When you install Python on Windows, tick **"Add python.exe to PATH"** on the first screen.
+When all three are installed, **restart the computer**.
 
-After installing, **close and reopen** your terminal so it can find the new programs.
+---
 
-## Step 2: Check the tools
+## Part 2: Set up the project (first time only)
 
-Open **PowerShell** on Windows, or **Terminal** on macOS and Linux. Run:
+Open **PowerShell** and run these commands one by one.
 
-```powershell
-git --version
-python --version
-node --version
-npm --version
+**1. Allow PowerShell to run the project's commands:**
+
+```
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned -Force
 ```
 
-On macOS and Linux, use `python3 --version` instead of `python --version`.
+**2. Make a folder for the project and go into it:**
 
-Each command must print a version number. Python must be 3.11 to 3.13, and Node must be 20.19 or newer.
-
-If `python` prints a different version or opens the Microsoft Store, use the Python launcher
-instead: `py -3.13 --version`. Then, in step 4, use `py -3.13 -m venv .venv` instead of `python -m venv .venv`.
-
-## Step 3: Download the project
-
-Go to the folder where you want the project, for example your Documents folder:
-
-```powershell
-cd ~\Documents
+```
+mkdir C:\Projects
+cd C:\Projects
 ```
 
-macOS / Linux: `cd ~/Documents`
+**3. Download the project:**
 
-Clone the repository and go into it:
-
-```powershell
+```
 git clone https://github.com/abdullah118-a11/Credit-Card-Fraud-Detection.git
 cd Credit-Card-Fraud-Detection
 ```
 
-From now on, this folder is called **the project folder**.
+**4. Install the backend.** The second command takes **5 to 15 minutes**. Wait until you see `Successfully installed`:
 
-## Step 4: Set up the backend (once)
-
-Run these commands in the project folder.
-
-**4.1 Create a virtual environment.** This keeps the project's Python packages separate from the rest of your computer:
-
-```powershell
+```
 python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-macOS / Linux: `python3 -m venv .venv`
+A message saying "A new release of pip is available" is normal. You can ignore it.
 
-**4.2 Activate it:**
+**5. Install the website.** This takes **1 to 3 minutes**:
 
-```powershell
-.venv\Scripts\activate
 ```
-
-macOS / Linux: `source .venv/bin/activate`
-
-Your prompt now starts with `(.venv)`. If Windows says *"running scripts is disabled on this system"*,
-run this once, answer `Y`, and then try 4.2 again:
-
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-```
-
-**4.3 Install the Python packages.** This downloads TensorFlow and other packages, about 1 GB in total,
-so it can take 5 to 15 minutes:
-
-```powershell
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-It has finished when it prints `Successfully installed ...` and you get your prompt back.
-
-**4.4 Create the backend settings file:**
-
-```powershell
-copy .env.example .env
-```
-
-macOS / Linux: `cp .env.example .env`
-
-## Step 5: Set up the frontend (once)
-
-**5.1 Install the website packages.** Still in the same terminal:
-
-```powershell
 cd frontend
 npm ci
-```
-
-This takes 1 to 3 minutes. It installs exactly the versions listed in `package-lock.json`.
-Warnings are normal; only a line starting with `npm error` means something went wrong.
-
-**5.2 Create the frontend settings file:**
-
-```powershell
-copy .env.example .env
-```
-
-macOS / Linux: `cp .env.example .env`
-
-**5.3 Go back to the project folder:**
-
-```powershell
 cd ..
 ```
 
-## Step 6: Create the API key (once)
+**6. Create the settings files with a secret key:**
 
-The backend only answers requests that carry a secret key. You make up the key once and put the
-**same** key in both `.env` files. The website server adds the key to every request, so it never
-reaches the browser.
-
-**Windows (PowerShell).** Run these three lines in the project folder, with `(.venv)` still active:
-
-```powershell
-$key = python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+copy .env.example .env
+copy frontend\.env.example frontend\.env
+$key = .venv\Scripts\python -c "import secrets; print(secrets.token_urlsafe(32))"
 (Get-Content .env) -replace '^API_KEYS=.*', "API_KEYS=$key" | Set-Content .env
 (Get-Content frontend\.env) -replace '^API_KEY=.*', "API_KEY=$key" | Set-Content frontend\.env
 ```
 
-**macOS / Linux:**
+The setup is done. You can close PowerShell.
 
-```bash
-key=$(python3 -c "import secrets; print(secrets.token_urlsafe(32))")
-sed -i.bak "s|^API_KEYS=.*|API_KEYS=$key|" .env
-sed -i.bak "s|^API_KEY=.*|API_KEY=$key|" frontend/.env
-```
+---
 
-**Check it worked.** Both lines must show the same long random value:
+## Part 3: Start the project (every time)
 
-```powershell
-Select-String -Path .env -Pattern '^API_KEYS='
-Select-String -Path frontend\.env -Pattern '^API_KEY='
-```
+You need **two PowerShell windows**, and both must **stay open** while you use the website.
 
-macOS / Linux: `grep '^API_KEYS=' .env; grep '^API_KEY=' frontend/.env`
-
-If you prefer, open the two files in a text editor (`notepad .env` and `notepad frontend\.env`) and
-type the same key after `API_KEYS=` and `API_KEY=`.
-
-Never share these `.env` files or commit them to Git. Git is already set up to ignore them.
-
-The setup is now complete. You never need to repeat steps 1 to 6 on this computer.
-
-## Step 7: Start the backend (terminal 1)
-
-In the project folder, with `(.venv)` active:
-
-```powershell
-uvicorn app.main:app --reload
-```
-
-Wait until you see:
+**Window 1: start the backend.** Open PowerShell and run:
 
 ```
-INFO:     Application startup complete.
+cd C:\Projects\Credit-Card-Fraud-Detection
+.venv\Scripts\python -m uvicorn app.main:app
 ```
 
-The first start can take up to a minute while TensorFlow loads. **Leave this terminal open.**
-On the first start, the backend also creates the empty database file `data/fraud_detection.db`.
+Wait until it shows `Application startup complete` (up to 1 minute).
 
-To check the backend, open http://localhost:8000/api/v1/health in your browser. It should show
-`{"status":"ok", ...}`.
+**Window 2: start the website.** Open a **second** PowerShell window and run:
 
-## Step 8: Start the website (terminal 2)
-
-Open a **second** terminal window and go to the project's `frontend` folder:
-
-```powershell
-cd ~\Documents\Credit-Card-Fraud-Detection\frontend
+```
+cd C:\Projects\Credit-Card-Fraud-Detection\frontend
 npm run dev
 ```
 
-macOS / Linux: `cd ~/Documents/Credit-Card-Fraud-Detection/frontend`, then `npm run dev`.
+Wait until it shows `Local: http://localhost:5173/`.
 
-Wait until you see:
+**Open the website:** go to **http://localhost:5173** in Chrome or Edge.
+The top bar should show a green **Online**.
 
-```
-VITE ...  ready in ... ms
-➜  Local:   http://localhost:5173/
-```
+**Quick test:** click **Check**, then **Load fraud sample**, then **Check transaction**.
+You should see about **94.5%**, **Fraud** and **High risk**.
 
-**Leave this terminal open too.**
+---
 
-## Step 9: Open the website
+## Part 4: Stop the project
 
-Open **http://localhost:5173** in your browser.
+In each of the two PowerShell windows, press **Ctrl + C**, then close the window.
 
-The top bar should show a green **Online**. If it shows **Offline**, see "Common problems" below.
+To use the project again later, repeat **Part 3** only.
 
-## Step 10: Try it
+---
 
-1. Click **Check** in the top menu.
-2. Click **Load fraud sample**, then **Check transaction**.
-   You should see about **94.5%**, **Fraud** and **High risk**.
-3. Click **Load genuine sample**, then **Check transaction**.
-   You should see about **61.8%**, **Fraud** and **Medium risk**. This is the model's real output; see the note below.
-4. Click **Dashboard** and **History**. Both checks are there, because every check is saved.
-5. Click a row in **History** and answer **"Was this prediction correct?"**.
-6. Click **Docs** to read the SRS, the API description and the project status.
+## If something goes wrong
 
-**About the genuine sample:** the model gives it about 0.62, which is above the default threshold of 0.5,
-so it is marked as fraud. Move the **Threshold** slider on the Check page above 0.62 and check it again:
-the decision changes to Genuine, while the risk level stays Medium.
-
-## Stopping and starting again later
-
-**To stop:** press `Ctrl + C` in each of the two terminals.
-
-**To start again another day**, open two terminals:
-
-Terminal 1 (backend):
-
-```powershell
-cd ~\Documents\Credit-Card-Fraud-Detection
-.venv\Scripts\activate
-uvicorn app.main:app --reload
-```
-
-macOS / Linux: use `source .venv/bin/activate` for the second line.
-
-Terminal 2 (website):
-
-```powershell
-cd ~\Documents\Credit-Card-Fraud-Detection\frontend
-npm run dev
-```
-
-Then open http://localhost:5173.
-
-## Getting the latest changes
-
-If the repository has been updated, stop both servers, then run this in the project folder:
-
-```powershell
-git pull
-.venv\Scripts\activate
-pip install -r requirements.txt
-cd frontend
-npm ci
-cd ..
-```
-
-macOS / Linux: use `source .venv/bin/activate` for the second line.
-
-Your `.env` files and the database are not touched by `git pull`.
-
-## Starting with an empty database
-
-Every check is saved in `data/fraud_detection.db`. To start again from zero, stop the backend and delete
-the database files:
-
-```powershell
-Remove-Item data\fraud_detection.db*
-```
-
-macOS / Linux: `rm data/fraud_detection.db*`
-
-The backend creates a new, empty database the next time it starts.
-
-## Optional: run the automated tests
-
-Backend, in the project folder with `(.venv)` active:
-
-```powershell
-pip install -r requirements-dev.txt
-pytest
-```
-
-The backend tests use a temporary in-memory database, so your data is not touched.
-
-Frontend, in the `frontend` folder:
-
-```powershell
-npm run typecheck
-npm run lint
-npm test
-npm run build
-```
-
-On Windows, run `npm test` from **PowerShell**, not from Git Bash.
-
-## Common problems
-
-| What you see | What to do |
+| Problem | Solution |
 | --- | --- |
-| `git`, `python`, `node` or `npm` is "not recognized" | The tool is not installed, or the terminal was opened before installing. Install it (step 1), then close and reopen the terminal. |
-| `python` opens the Microsoft Store | Use the Python launcher instead: `py -3.13 -m venv .venv` in step 4.1. |
-| "running scripts is disabled on this system" | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, then activate again. |
-| `pip install` fails on `tensorflow` | Your Python version is not supported. Check with `python --version` and use 3.11, 3.12 or 3.13. Delete the `.venv` folder and repeat step 4. |
-| `uvicorn` is "not recognized" | The virtual environment is not active. Run `.venv\Scripts\activate` first (macOS / Linux: `source .venv/bin/activate`). |
-| The website shows **Offline** or "Backend is offline" | The backend is not running. Start it (step 7) and click **Try again**. |
-| The website shows "Invalid or missing API key" | The keys in `.env` and `frontend\.env` are different. Repeat step 6, then restart both servers, because `.env` is only read at start. |
-| `Port 5173 is already in use` or `address already in use` on port 8000 | An old server is still running. Close its terminal, or restart the computer. |
-| `npm ci` fails with "Unsupported engine" or Vite will not start | Your Node.js is too old. Install Node 22 LTS. |
-| The page reloads once the first time you open it | Normal: the website server prepares its files on first use. |
-| The Dashboard and History are empty | Nothing has been checked yet. Run a check on the **Check** page. |
+| `git`, `python` or `npm` "is not recognized" | The program is not installed, or the computer was not restarted. Install it (Part 1) and restart. |
+| `python` opens the Microsoft Store | Reinstall Python and tick **"Add python.exe to PATH"**. Then restart the computer. |
+| `mkdir` says the folder already exists | That is fine. Continue with the next command. |
+| The website shows **Offline** | Window 1 is closed or still starting. Start it again (Part 3) and wait for `Application startup complete`. |
+| The website shows "Invalid or missing API key" | Close both windows. In PowerShell, run `cd C:\Projects\Credit-Card-Fraud-Detection`, then the five commands in Part 2, step 6. Then start Part 3 again. |
+| "address already in use" or "Port 5173 is already in use" | The project is already running in another window. Close all PowerShell windows and start Part 3 again. |
 
-## Where to find more
-
-- `README.md`: backend overview, endpoints and configuration
-- `frontend/README.md`: website commands and how the API key is kept out of the browser
-- `docs/API_DOCUMENTATION.md`: full API reference
-- `docs/demo-script.md`: a 5-minute presentation plan
-- `docs/SRS.docx`: the Software Requirements Specification
+**Note:** the genuine sample on the Check page is marked as fraud (about 61.8%). This is the model's
+real result, not an error.
